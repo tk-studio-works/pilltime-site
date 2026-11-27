@@ -1,0 +1,203 @@
+/* 알약타임 홈페이지 공통 스타일. 색은 앱 디자인(CLAUDE.md)과 같게 맞춘다. */
+
+@font-face {
+  font-family: "Jua";
+  src: url("fonts/Jua-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "NanumSquareRound";
+  src: url("fonts/NanumSquareRoundR.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "NanumSquareRound";
+  src: url("fonts/NanumSquareRoundB.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --bg: #F3F6FA;
+  --surface: #FFFFFF;
+  --button: #A9C4E2;
+  --button-text: #1E2F4D;
+  --accent: #6E93BF;
+  --text: #1E2A3B;
+  --text-sub: #4A5568;
+  --heading: #1E2F4D;
+  --border: #DCE4EE;
+  --taken: #237A56;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121821;
+    --surface: #1B2430;
+    --button: #3A5577;
+    --button-text: #E6EEF8;
+    --accent: #8FB0D6;
+    --text: #E3E8EF;
+    --text-sub: #A9B4C2;
+    --heading: #E6EEF8;
+    --border: #2C3746;
+    --taken: #4CB487;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "NanumSquareRound", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* 상단 바 */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.topbar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 64px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--heading);
+  font-family: "Jua", sans-serif;
+  font-size: 22px;
+}
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.nav { display: flex; gap: 16px; }
+.nav a {
+  color: var(--text-sub);
+  text-decoration: none;
+  font-family: "Jua", sans-serif;
+  font-size: 17px;
+}
+.nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
+
+h1, h2, h3 {
+  font-family: "Jua", sans-serif;
+  font-weight: 400;
+  color: var(--heading);
+  line-height: 1.35;
+}
+
+a { color: var(--accent); }
+
+/* 소개 페이지 */
+.hero {
+  text-align: center;
+  padding: 48px 0 32px;
+}
+.hero img {
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+  box-shadow: 0 6px 20px rgba(30, 47, 77, 0.15);
+}
+.hero h1 { font-size: 34px; margin: 20px 0 8px; }
+.hero p { color: var(--text-sub); font-size: 18px; margin: 0 0 24px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 16px;
+  background: var(--button);
+  color: var(--button-text);
+  font-family: "Jua", sans-serif;
+  font-size: 19px;
+  text-decoration: none;
+}
+.btn[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+.note { display: block; margin-top: 10px; font-size: 14px; color: var(--text-sub); }
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  padding: 8px 0 24px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 20px;
+}
+.card h3 { margin: 0 0 6px; font-size: 20px; }
+.card p { margin: 0; color: var(--text-sub); font-size: 16px; }
+
+.disclaimer {
+  background: var(--surface);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: var(--text-sub);
+  font-size: 15px;
+  margin: 8px 0 32px;
+}
+
+/* 방침 페이지 */
+.doc { padding: 32px 0 16px; }
+.doc h1 { font-size: 30px; margin: 0 0 4px; }
+.doc h2 { font-size: 22px; margin: 32px 0 8px; }
+.doc .meta { color: var(--text-sub); margin: 0 0 20px; }
+.doc ul { padding-left: 22px; }
+.doc table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 16px;
+}
+.doc th, .doc td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.doc th { color: var(--heading); font-weight: 700; }
+.lang-switch { margin: 0 0 8px; font-size: 15px; }
+.divider { border: 0; border-top: 1px solid var(--border); margin: 48px 0 32px; }
+
+/* 하단 */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 24px 0 40px;
+  color: var(--text-sub);
+  font-size: 14px;
+}
+.footer p { margin: 4px 0; }
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .hero h1 { font-size: 28px; }
+  .doc h1 { font-size: 26px; }
+  .nav { gap: 12px; }
+}
